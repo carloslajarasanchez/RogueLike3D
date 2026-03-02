@@ -3,23 +3,30 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - SpawnPoint
+  - Rooms
+  - Floor
+  - Doors
+  - Enemy
+  - Bullet
+  - Controller
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Player
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - SpawnPoint
+  - Destruction
+  - Bullet
+  - Enemy
+  - Floor
+  - Doors
+  - Wall
+  - Controller
+  - EnemySpawn
   - 
   - 
   - 
