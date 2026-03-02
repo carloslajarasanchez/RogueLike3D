@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7411363019626163926}
   - component: {fileID: 4941895843455191169}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: DoorR
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59,7 +59,7 @@ GameObject:
   - component: {fileID: 2047801834697160}
   - component: {fileID: 2487425319874001154}
   - component: {fileID: 4858804154629185302}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}

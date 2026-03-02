@@ -12,9 +12,21 @@ public class RoomSpawner : MonoBehaviour
     private bool _spawned = false;
 
     // Start is called before the first frame update
+    private void Awake()
+    {
+        GameObject roomsObj = GameObject.FindGameObjectWithTag("Rooms");
+        if (roomsObj != null)
+        {
+            _roomTemplates = roomsObj.GetComponent<RoomTemplates>();
+        }
+        else
+        {
+            Debug.LogError("No se encontró el objeto con el Tag 'Rooms'. Asegúrate de que existe en la escena.");
+        }
+    }
     void Start()
     {
-        _roomTemplates = GameObject.FindGameObjectWithTag("Rooms").GetComponent<RoomTemplates>();
+        //_roomTemplates = GameObject.FindGameObjectWithTag("Rooms").GetComponent<RoomTemplates>();
         Invoke("Spawn", 0.1f);
     }
 
@@ -51,9 +63,13 @@ public class RoomSpawner : MonoBehaviour
     }
 
     /// <summary>
+
     /// Para no instanciar 2 en el mismo sitio
+
     /// </summary>
+
     /// <param name="other"></param>
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("SpawnPoint"))

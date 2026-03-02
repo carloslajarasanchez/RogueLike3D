@@ -33,6 +33,7 @@ public class DoorsMove : MonoBehaviour
         Debug.Log("Intentando abrir puerta...");
         if (!_isOpen && !_isRotating)
         {
+            Debug.Log("Abiertas...");
             StartCoroutine(SmoothRotate(_closedRotation));
             _isOpen = true;
         }

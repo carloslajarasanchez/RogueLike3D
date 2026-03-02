@@ -6,8 +6,7 @@ public class Destruction : MonoBehaviour
 {
     private void OnTriggerEnter(Collider other)
     {
-        // Si choca con otro punto de spawn, lo borra para que no genere una sala extra
-        if (other.CompareTag("SpawnPoint"))
+        if (!other.gameObject.CompareTag("Floor") && !other.gameObject.CompareTag("Player") && !other.gameObject.CompareTag("Enemy") && !other.gameObject.CompareTag("Bullet") && !other.gameObject.CompareTag("Controller"))
         {
             Destroy(other.gameObject);
         }

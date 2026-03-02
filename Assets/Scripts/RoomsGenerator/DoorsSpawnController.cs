@@ -14,21 +14,35 @@ public class DoorsSpawnController : MonoBehaviour
         _doorID = _idCounter++;
     }
 
-    private void OnTriggerEnter(Collider other)
+    private IEnumerator OnTriggerEnter(Collider other)
     {
-        // Importante: Asegúrate de que el Tag sea "Doors" (o el que uses)
-        if (other.CompareTag("Doors"))
-        {
-            DoorsSpawnController otherDoor = other.GetComponent<DoorsSpawnController>();
 
-            if (otherDoor != null)
+        DoorsSpawnController otherDoor = other.GetComponent<DoorsSpawnController>();
+
+        if (otherDoor != null)
+        {
+            yield return new WaitForSeconds(0.1f);
+            if (this._doorID > otherDoor._doorID)
             {
-                if (this._doorID > otherDoor._doorID)
-                {
-                    Debug.Log("Puerta duplicada detectada. Eliminando redundancia.");
-                    Destroy(gameObject);
-                }
+                Debug.Log("Puerta duplicada detectada. Eliminando redundancia.");
+                Destroy(gameObject);
             }
         }
     }
+
+    /*private IEnumerator OnTriggerStay(Collider other)
+    {
+        // Si el otro objeto es otra puerta, esperamos un momento para asegurarnos de que ambas puertas hayan asignado su ID
+        DoorsSpawnController otherDoor = other.GetComponent<DoorsSpawnController>();
+        if (otherDoor != null)
+        {
+            yield return new WaitForSeconds(0.1f); // Esperamos un poco
+            if (this._doorID > otherDoor._doorID)
+            {
+                Debug.Log("Puerta duplicada detectada en OnTriggerStay. Eliminando redundancia.");
+                Destroy(gameObject);
+            }
+        }
+    }*/
 }
+

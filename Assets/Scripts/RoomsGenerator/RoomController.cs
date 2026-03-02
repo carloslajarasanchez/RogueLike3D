@@ -24,46 +24,36 @@ public class RoomController : MonoBehaviour
     IEnumerator StartRoomSequence()
     {
         _roomActive = true;
-        Debug.Log("<color=green>SALA ACTIVADA</color>");
+        foreach (var door in doorsInRoom) if (door != null) door.CloseDoor();
 
-        // 1. Cerrar puertas (con comprobación de nulidad)
-        foreach (var door in doorsInRoom)
-        {
-            // Si la puerta fue destruida por el sistema de duplicados, la ignoramos
-            if (door != null)
-            {
-                door.CloseDoor();
-            }
-        }
-        // Usamos WaitForSecondsRealtime para que no le afecte el lag de los logs
-        yield return new WaitForSecondsRealtime(0.5f);
+        yield return new WaitForSeconds(0.5f);
 
-        // 2. Spawn de enemigos
-        if (enemyPrefabs.Length == 0 || spawnPoints.Length == 0)
-        {
-            Debug.LogError("Faltan Prefabs o SpawnPoints en el Inspector");
-            yield break;
-        }
+        // 1. Creamos una copia de la lista de spawnPoints para no romper la original
+        List<Transform> availablePoints = new List<Transform>(spawnPoints);
 
         int amount = Random.Range(2, 6);
+
+        // Si queremos spawnear más enemigos que puntos hay, limitamos el amount
+        amount = Mathf.Min(amount, availablePoints.Count);
+
         for (int i = 0; i < amount; i++)
         {
-            Transform sp = spawnPoints[Random.Range(0, spawnPoints.Length)];
-            GameObject prefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
+            // 2. Elegimos un índice al azar de los puntos que QUEDAN
+            int randomIndex = Random.Range(0, availablePoints.Count);
+            Transform sp = availablePoints[randomIndex];
 
+            // 3. Quitamos el punto de la lista para que no se use otra vez
+            availablePoints.RemoveAt(randomIndex);
+
+            // 4. Instanciamos
+            GameObject prefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
             GameObject enemy = Instantiate(prefab, sp.position, Quaternion.identity);
 
-            // IMPORTANTE: Asegúrate de que el enemigo tenga el script EnemyHealth
             Enemy health = enemy.GetComponent<Enemy>();
             if (health != null)
             {
                 health.OnDeath += OnEnemyDefeated;
                 _enemiesAlive.Add(enemy);
-                Debug.Log("Suscrito a la muerte de: " + enemy.name);
-            }
-            else
-            {
-                Debug.LogWarning("El prefab " + prefab.name + " no tiene EnemyHealth!");
             }
         }
     }

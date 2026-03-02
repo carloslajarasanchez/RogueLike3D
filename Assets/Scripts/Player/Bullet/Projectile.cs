@@ -18,7 +18,7 @@ public abstract class Projectile : MonoBehaviour
         transform.Translate(Vector3.forward * _speed * Time.deltaTime);
     }
 
-    protected abstract void OnTriggerEnter(Collider other);
+    protected abstract void OnCollisionEnter(Collision other);
 
     protected virtual void Deactivate()
     {

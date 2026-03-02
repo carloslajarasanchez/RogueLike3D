@@ -4261,7 +4261,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6644072940625840942}
   - component: {fileID: 2723680809335952508}
-  m_Layer: 0
+  m_Layer: 15
   m_Name: LR
   m_TagString: Untagged
   m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
